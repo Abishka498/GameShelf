@@ -16,6 +16,13 @@ onAuthStateChanged(auth, async (user) => {
     $("logoutBtn").classList.remove("hidden");
     $("userEmailDisplay").textContent = user.email;
 
+    const userDoc = await getDoc(doc(db, "users", user.uid));
+    const isAdmin = userDoc.exists() && userDoc.data().role === "admin";
+    if (!isAdmin) {
+        $("accessDenied").classList.remove("hidden");
+        return;
+    }
+
     // В GameShelf права управления каталогом есть у любого авторизованного пользователя.
     $("adminContent").classList.remove("hidden");
     loadData().catch((error) => {

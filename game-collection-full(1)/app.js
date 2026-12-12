@@ -39,7 +39,7 @@ if ($("authForm")) {
                 const name = $("authName").value.trim() || email.split("@")[0];
                 const cred = await createUserWithEmailAndPassword(auth, email, password);
                 await updateProfile(cred.user, { displayName: name });
-                await setDoc(doc(db, "users", cred.user.uid), { displayName: name, email, role: "admin", createdAt: serverTimestamp() });
+                await setDoc(doc(db, "users", cred.user.uid), { displayName: name, email, role: "user", createdAt: serverTimestamp() });
             } else {
                 await signInWithEmailAndPassword(auth, email, password);
             }
@@ -62,7 +62,9 @@ onAuthStateChanged(auth, async (user) => {
     if (user) {
         $("catalog").classList.remove("hidden");
         // По настройке проекта любой вошедший пользователь может управлять каталогом.
-        $("adminLink").classList.remove("hidden");
+        const userDoc = await getDoc(doc(db, "users", user.uid));
+        const isAdmin = userDoc.exists() && userDoc.data().role === "admin";
+        $("adminLink").classList.toggle("hidden", !isAdmin);
     } else {
         $("catalog").classList.add("hidden");
         $("adminLink").classList.add("hidden");
