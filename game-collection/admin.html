@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameShelf — Административная панель</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+<header class="topbar">
+    <a class="brand" href="index.html">
+        <span class="brand-mark">G</span>
+        <span>GameShelf</span>
+    </a>
+    <div class="auth-actions">
+        <a href="index.html" class="btn btn-ghost">На главную</a>
+        <button id="logoutBtn" class="btn btn-ghost hidden" type="button">Выйти</button>
+    </div>
+</header>
+
+<main class="admin-main">
+    <div id="accessDenied" class="hidden" style="text-align: center; padding: 100px 20px;">
+        <h1 style="color: var(--danger); font-size: 3rem; margin-bottom: 10px;">❌ Доступ запрещен</h1>
+        <p class="muted">У вас нет прав для просмотра этой страницы.</p>
+        <br>
+        <a href="index.html" class="btn btn-primary">Вернуться на главную</a>
+    </div>
+
+    <div id="adminContent" class="hidden">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">УПРАВЛЕНИЕ</span>
+                <h2>Административная панель</h2>
+                <p class="muted" id="userEmailDisplay">Загрузка...</p>
+            </div>
+        </div>
+
+        <div class="admin-stats">
+            <div class="stat">
+                <strong id="statTotal">0</strong>
+                <span class="muted">Игр в базе</span>
+            </div>
+            <div class="stat">
+                <strong id="statAvg">0.0</strong>
+                <span class="muted">Средний рейтинг</span>
+            </div>
+            <div class="stat">
+                <strong>100%</strong>
+                <span class="muted">Успешных входов</span>
+            </div>
+        </div>
+
+        <div class="admin-grid">
+            <div class="admin-panel">
+                <h3 id="formTitle" style="margin-top:0;">➕ Добавить игру</h3>
+                <form id="gameForm" style="display: grid; gap: 10px;">
+                    <input type="hidden" id="gameId">
+                    
+                    <input type="text" id="gameTitle" placeholder="Название игры" required style="padding: 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: white;">
+                    
+                    <!-- Жанр с подсказками -->
+                    <input type="text" id="gameGenre" placeholder="Жанр (например, RPG)" required list="genreOptions" style="padding: 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: white;">
+                    <datalist id="genreOptions">
+                        <option value="Экшен"></option>
+                        <option value="RPG"></option>
+                        <option value="Приключения"></option>
+                        <option value="Стратегия"></option>
+                        <option value="Симулятор"></option>
+                        <option value="Головоломка"></option>
+                        <option value="Хоррор"></option>
+                        <option value="Гонки"></option>
+                        <option value="Спорт"></option>
+                        <option value="Песочница"></option>
+                        <option value="Шутер"></option>
+                    </datalist>
+
+                    <!-- Теги с подсказками -->
+                    <input type="text" id="gameTags" placeholder="Теги через запятую" list="tagOptions" style="padding: 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: white;">
+                    <datalist id="tagOptions">
+                        <option value="Открытый мир"></option>
+                        <option value="Сюжетная"></option>
+                        <option value="Кооператив"></option>
+                        <option value="Мультиплеер"></option>
+                        <option value="Хардкор"></option>
+                        <option value="Фэнтези"></option>
+                        <option value="Киберпанк"></option>
+                        <option value="Инди"></option>
+                        <option value="Атмосферная"></option>
+                    </datalist>
+
+                    <input type="number" id="gameRating" placeholder="Рейтинг (0-10)" step="0.1" min="0" max="10" required style="padding: 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: white;">
+                    <input type="url" id="gamePlayUrl" placeholder="Ссылка на игру в браузере (https://...)" style="padding: 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: white;">
+                    <input type="url" id="gameCoverUrl" placeholder="URL обложки" style="padding: 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: white;">
+                    <textarea id="gameDesc" rows="3" placeholder="Описание" style="padding: 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: white;"></textarea>
+                    
+                    <button type="submit" class="btn btn-primary btn-wide">Сохранить игру</button>
+                    <button type="button" id="cancelEditBtn" class="btn btn-ghost btn-wide hidden">Отменить</button>
+                </form>
+            </div>
+
+            <div class="admin-panel">
+                <h3 style="margin-top:0;">🎮 Управление играми</h3>
+                <div style="overflow-x: auto;">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Название</th>
+                                <th>Жанр</th>
+                                <th>Рейтинг</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody id="gamesTable">
+                            <tr><td colspan="4" style="text-align: center;">Загрузка...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script type="module" src="./admin.js"></script>
+</body>
+</html>

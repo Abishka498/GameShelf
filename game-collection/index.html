@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameShelf — Библиотека игр</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+<header class="topbar">
+    <a class="brand" href="#">
+        <span class="brand-mark">G</span>
+        <span>GameShelf</span>
+    </a>
+    <div class="auth-actions">
+        <span id="userLabel" class="muted"></span>
+        <a id="adminLink" class="btn btn-primary hidden" href="admin.html">Админ-панель</a>
+        <button id="loginBtn" class="btn btn-ghost" type="button">Войти</button>
+        <button id="registerBtn" class="btn btn-primary" type="button">Регистрация</button>
+        <button id="contactsBtn" class="btn btn-ghost" type="button">Контакты</button>
+        <button id="logoutBtn" class="btn btn-ghost hidden" type="button">Выйти</button>
+    </div>
+</header>
+
+<main>
+    <!-- Главный экран (Hero) -->
+    <section class="hero">
+        <div class="hero-copy">
+            <span class="eyebrow">ТВОЯ ИГРОВАЯ КОЛЛЕКЦИЯ</span>
+            <h1>Найди свою<br><span>следующую игру.</span></h1>
+            <p>Собирай любимые игры в одном месте. Используй жанры, теги и удобную сортировку, чтобы находить новые игровые приключения.</p>
+            <a href="#catalog" class="btn btn-primary">Открыть каталог →</a>
+        </div>
+
+        <!-- Тот самый красивый блок с контроллером и сферами -->
+        <div class="hero-art" aria-label="Игровая тематика">
+            <div class="orb orb-one"></div>
+            <div class="orb orb-two"></div>
+            <div class="hero-controller">🎮</div>
+            <div class="hero-note">PLAY<br>YOUR WAY</div>
+        </div>
+    </section>
+
+    <!-- Каталог (скрыт до входа) -->
+    <section id="catalog" class="catalog-section hidden">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">КОЛЛЕКЦИЯ</span>
+                <h2>Библиотека игр</h2>
+                <p class="muted">Ищи, фильтруй и сортируй каталог</p>
+            </div>
+        </div>
+
+        <div class="toolbar">
+            <label class="search-wrap">
+                <span aria-hidden="true">⌕</span>
+                <input id="searchInput" type="search" placeholder="Поиск по названию или описанию...">
+            </label>
+
+            <select id="genreFilter">
+                <option value="">Все жанры</option>
+            </select>
+
+            <select id="tagFilter">
+                <option value="">Все теги</option>
+            </select>
+
+            <select id="sortSelect">
+                <option value="newest">Сначала новые</option>
+                <option value="rating-desc">По рейтингу</option>
+            </select>
+        </div>
+
+        <div id="gameGrid" class="game-grid">
+            <div class="empty-state">Загрузка каталога...</div>
+        </div>
+    </section>
+
+    <!-- Блок "О проекте" (чтобы главная не была пустой до входа) -->
+    <section id="about" class="about-strip">
+        <div>
+            <span class="eyebrow">GAMESHELF</span>
+            <h2>Игры, которые хочется<br>сохранить.</h2>
+        </div>
+        <p>GameShelf — учебный веб-проект для создания собственной игровой коллекции. Войди в аккаунт, чтобы получить доступ к каталогу, фильтрам и своей библиотеке.</p>
+    </section>
+</main>
+
+<footer>
+    <a class="brand" href="#">
+        <span class="brand-mark">G</span>
+        <span>GameShelf</span>
+    </a>
+    <span>© 2026 GameShelf · Курсовой проект</span>
+</footer>
+
+<dialog id="contactsDialog" class="modal">
+    <div class="modal-card">
+        <button type="button" id="closeContactsDialog" class="close-btn" aria-label="Закрыть">×</button>
+        <span class="eyebrow">GAMESHELF</span>
+        <h2>Контакты</h2>
+        <p class="muted">Связаться с разработчиком проекта</p>
+        <div class="contact-list">
+            <a class="contact-item" href="https://t.me/ABI0505" target="_blank" rel="noopener noreferrer">
+                <span>Telegram</span><strong>@ABI0505</strong>
+            </a>
+            <a class="contact-item" href="mailto:abutdinrasidov@gmail.com">
+                <span>Почта</span><strong>abutdinrasidov@gmail.com</strong>
+            </a>
+            <a class="contact-item" href="tel:+79998669965">
+                <span>Телефон</span><strong>+7 999 866-99-65</strong>
+            </a>
+        </div>
+    </div>
+</dialog>
+
+<dialog id="authDialog" class="modal">
+    <form id="authForm" class="modal-card">
+        <button type="button" class="close-btn" onclick="document.getElementById('authDialog').close()">×</button>
+        <h2 id="authTitle">Вход</h2>
+        <label id="nameLabel" class="hidden">Имя <input id="authName" type="text"></label>
+        <label>Email <input id="authEmail" type="email" required></label>
+        <label>Пароль <input id="authPassword" type="password" required></label>
+        <p id="authError" style="color: var(--danger);"></p>
+        <button class="btn btn-primary" type="submit">Продолжить</button>
+        <button id="switchAuth" type="button" class="text-btn" style="margin-top:10px;">Нет аккаунта? Зарегистрироваться</button>
+    </form>
+</dialog>
+
+<dialog id="gameDialog" class="modal">
+    <div class="modal-card">
+        <button type="button" id="closeGameDialog" class="close-btn" aria-label="Закрыть">×</button>
+        <img id="detailCover" class="cover" alt="" style="width:100%; max-height:260px; object-fit:cover;">
+        <h2 id="detailTitle">Игра</h2>
+        <p id="detailGenre" class="muted"></p>
+        <p id="detailRating"></p>
+        <p id="detailDescription"></p>
+        <div id="detailTags" class="tags"></div>
+        <a id="detailPlayLink" class="btn btn-primary btn-wide hidden" href="#" target="_blank" rel="noopener noreferrer">Играть в браузере ↗</a>
+        <p id="detailNoPlayLink" class="muted">Ссылка на браузерную версию пока не добавлена.</p>
+    </div>
+</dialog>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>
